@@ -1,0 +1,143 @@
+<div class="max-w-5xl mx-auto space-y-6">
+  <!-- Header -->
+  <div>
+    <h2 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">System Settings</h2>
+    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Manage your account and platform preferences</p>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-8">
+    <!-- Sidebar Tabs -->
+    <div class="w-full md:w-64 flex-shrink-0 space-y-2">
+      <button (click)="setTab('profile')" 
+              class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors"
+              [ngClass]="activeTab === 'profile' ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile Information
+      </button>
+      
+      <button (click)="setTab('security')" 
+              class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors"
+              [ngClass]="activeTab === 'security' ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Security & Password
+      </button>
+      
+      <button (click)="setTab('notifications')" 
+              class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors"
+              [ngClass]="activeTab === 'notifications' ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        Notifications
+      </button>
+    </div>
+
+    <!-- Content Area -->
+    <div class="flex-1 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+      
+      <!-- Profile Tab -->
+      <div *ngIf="activeTab === 'profile'" class="space-y-6 animate-fade-in">
+        <div>
+          <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Public Profile</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400">This information will be displayed publicly so be careful what you share.</p>
+        </div>
+        
+        <div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+        
+        <div class="flex flex-col sm:flex-row gap-6 items-start">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150" class="w-24 h-24 rounded-full border-4 border-slate-50 dark:border-slate-800 shadow-sm object-cover">
+          <div class="space-y-3 flex-1 w-full">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Display Name</label>
+              <input type="text" value="Super Admin" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all dark:text-slate-200">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+              <input type="email" value="admin@portal.com" readonly class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700/50 text-slate-500 dark:text-slate-400 rounded-xl text-sm outline-none cursor-not-allowed">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Bio</label>
+              <textarea rows="3" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all dark:text-slate-200 resize-none">I am the main administrator of this portal.</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Tab -->
+      <div *ngIf="activeTab === 'security'" class="space-y-6 animate-fade-in">
+        <div>
+          <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Security & Password</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Manage your password and security preferences.</p>
+        </div>
+        
+        <div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+        
+        <div class="space-y-4 max-w-lg">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Current Password</label>
+            <input type="password" placeholder="••••••••" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all dark:text-slate-200">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">New Password</label>
+            <input type="password" placeholder="Min 8 characters" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all dark:text-slate-200">
+          </div>
+          
+          <div class="pt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+            <div>
+              <h4 class="font-medium text-sm text-slate-800 dark:text-slate-200">Two-factor Authentication</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Add an extra layer of security</p>
+            </div>
+            <!-- Toggle Switch -->
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer" checked>
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Tab -->
+      <div *ngIf="activeTab === 'notifications'" class="space-y-6 animate-fade-in">
+        <div>
+          <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Email Notifications</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Choose what updates you want to receive.</p>
+        </div>
+        
+        <div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+        
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <input type="checkbox" checked class="mt-1 w-4 h-4 text-indigo-600 bg-gray-100 border-gray-300 rounded focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 cursor-pointer">
+            <div>
+              <h4 class="text-sm font-medium text-slate-800 dark:text-slate-200">New Support Tickets</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Get notified when a customer creates a new ticket.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <input type="checkbox" checked class="mt-1 w-4 h-4 text-indigo-600 bg-gray-100 border-gray-300 rounded focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 cursor-pointer">
+            <div>
+              <h4 class="text-sm font-medium text-slate-800 dark:text-slate-200">Weekly Reports</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Receive a summary of platform performance every Monday.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <input type="checkbox" class="mt-1 w-4 h-4 text-indigo-600 bg-gray-100 border-gray-300 rounded focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 cursor-pointer">
+            <div>
+              <h4 class="text-sm font-medium text-slate-800 dark:text-slate-200">Marketing Updates</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Receive news about new features and products.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer Action -->
+      <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+        <button class="px-5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+          Cancel
+        </button>
+        <button (click)="saveSettings()" class="px-5 py-2 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+          Save Changes
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

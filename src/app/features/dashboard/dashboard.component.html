@@ -1,0 +1,92 @@
+<div class="space-y-6">
+  <!-- Header Section -->
+  <div>
+    <h2 class="text-2xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 dark:from-slate-200 dark:to-slate-400 bg-clip-text text-transparent">Overview Dashboard</h2>
+    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Monitor system metrics and recent activities</p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl p-6 shadow-sm border border-slate-200/60 dark:border-slate-800/60 hover:shadow-md transition-shadow relative overflow-hidden group">
+      <div class="absolute top-0 right-0 p-4 opacity-10 dark:opacity-20 group-hover:opacity-20 dark:group-hover:opacity-30 transition-opacity transform group-hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-blue-600 dark:text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Total Users</div>
+      <div class="text-3xl font-bold text-slate-800 dark:text-slate-100">{{ (analytics.totalUsers$ | async) | number }}</div>
+      <div class="text-xs font-medium text-green-600 dark:text-green-400 mt-2 flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4-4 4 4 8-8"/><path d="m14 8h5v5"/></svg>
+        +14% this month
+      </div>
+    </div>
+    
+    <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl p-6 shadow-sm border border-slate-200/60 dark:border-slate-800/60 hover:shadow-md transition-shadow relative overflow-hidden group">
+      <div class="absolute top-0 right-0 p-4 opacity-10 dark:opacity-20 group-hover:opacity-20 dark:group-hover:opacity-30 transition-opacity transform group-hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-indigo-600 dark:text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Active Streams</div>
+      <div class="text-3xl font-bold text-slate-800 dark:text-slate-100">
+        {{ (analytics.activeStreams$ | async) | number }}
+        <span class="inline-block w-2.5 h-2.5 bg-green-500 rounded-full ml-1 animate-pulse"></span>
+      </div>
+      <div class="text-xs font-medium text-green-600 dark:text-green-400 mt-2 flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4-4 4 4 8-8"/><path d="m14 8h5v5"/></svg>
+        +5% this week
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-br from-blue-600 to-indigo-700 dark:from-blue-700 dark:to-indigo-900 rounded-2xl p-6 shadow-md shadow-blue-500/20 dark:shadow-blue-900/30 text-white relative overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 dark:bg-white/5 rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
+      <div class="text-sm font-medium text-blue-100 dark:text-blue-200 mb-1 relative z-10">Revenue</div>
+      <div class="text-3xl font-bold relative z-10">${{ (analytics.revenue$ | async) | number }}</div>
+      <div class="text-xs font-medium text-blue-200 dark:text-blue-300 mt-2 flex items-center gap-1 relative z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4-4 4 4 8-8"/><path d="m14 8h5v5"/></svg>
+        +18% versus last month
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Chart Area Mock -->
+  <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-800/60 shadow-sm p-6 overflow-hidden">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">System Analytics</h3>
+      <select class="text-sm border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 dark:text-slate-200 px-3 py-1.5 focus:ring-blue-500 focus:border-blue-500">
+        <option>This Week</option>
+        <option>This Month</option>
+        <option>This Year</option>
+      </select>
+    </div>
+    <div class="h-80 bg-slate-50/50 dark:bg-slate-800/30 rounded-xl border border-slate-200 dark:border-slate-700/50 flex flex-col p-4 relative">
+      <!-- Grid Lines -->
+      <div class="absolute inset-0 p-4 pointer-events-none flex flex-col justify-between">
+        <div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+        <div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+        <div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+        <div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+        <div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+      </div>
+      
+      <!-- Live Sync Tag -->
+      <div class="absolute top-4 right-4 text-xs font-bold text-slate-400 flex items-center gap-1.5 z-10 bg-white/50 dark:bg-slate-900/50 px-2 py-1 rounded-full backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Live Sync
+      </div>
+
+      <!-- Real-time Bars -->
+      <div class="flex-1 flex items-end justify-between gap-1 sm:gap-2 pt-8 z-10">
+        <ng-container *ngIf="analytics.liveChartData$ | async as chartData">
+          <div *ngFor="let point of chartData" class="flex-1 flex flex-col items-center justify-end h-full group">
+            <div class="w-full bg-blue-500/20 dark:bg-blue-500/10 hover:bg-blue-500/40 dark:hover:bg-blue-500/30 rounded-t-sm relative transition-all duration-300 ease-out flex items-end justify-center" 
+                 [style.height.%]="point.value">
+              <!-- Label Tooltip -->
+              <div class="absolute -top-8 bg-slate-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity z-20 whitespace-nowrap pointer-events-none">
+                {{ point.value }}k reqs
+              </div>
+              <div class="w-full bg-blue-500 dark:bg-blue-400 rounded-t-sm" [style.height.%]="100"></div>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-2 truncate w-full text-center hidden sm:block">{{ point.label }}</div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

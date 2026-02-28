@@ -1,0 +1,172 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">Users & Roles</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Manage system access and team members</p>
+    </div>
+    <button (click)="openAddModal()" class="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white px-4 py-2 rounded-xl font-medium shadow-sm shadow-indigo-500/20 transition-colors flex items-center justify-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+      Add User
+    </button>
+  </div>
+
+  <!-- Filters Toolbar -->
+  <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/60 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row gap-4">
+    <div class="relative flex-1">
+      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <input type="text" [formControl]="searchControl" placeholder="Search by name or email..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all dark:text-slate-200 dark:placeholder-slate-500">
+    </div>
+    
+    <div class="flex gap-4">
+      <select [formControl]="roleControl" class="w-full sm:w-auto px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all cursor-pointer">
+        <option value="All">All Roles</option>
+        <option value="Admin">Admin</option>
+        <option value="Editor">Editor</option>
+        <option value="Viewer">Viewer</option>
+      </select>
+      
+      <select [formControl]="statusControl" class="w-full sm:w-auto px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all cursor-pointer">
+        <option value="All">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Users Grid -->
+  <ng-container *ngIf="filteredUsers$ | async as users">
+    <div *ngIf="users.length > 0; else emptyState" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      
+      <!-- User Card -->
+      <div *ngFor="let user of users" class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/60 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+        <!-- Status Indicator Dot -->
+        <div class="absolute top-4 right-4 w-2.5 h-2.5 rounded-full" 
+             [ngClass]="user.status === 'Active' ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]' : 'bg-slate-300 dark:bg-slate-600'"></div>
+             
+        <div class="flex flex-col items-center mt-2 mb-4">
+          <img [src]="user.avatarUrl" [alt]="user.name" class="w-20 h-20 rounded-full border-4 border-white dark:border-slate-800 shadow-sm mb-3 object-cover">
+          <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 text-center">{{ user.name }}</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 text-center truncate w-full">{{ user.email }}</p>
+        </div>
+        
+        <div class="flex items-center justify-center gap-2 mb-6">
+          <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" 
+                [ngClass]="{
+                  'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400': user.role === 'Admin',
+                  'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400': user.role === 'Editor',
+                  'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400': user.role === 'Viewer'
+                }">
+            {{ user.role }}
+          </span>
+          <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider border"
+                [ngClass]="user.status === 'Active' ? 'border-green-200 text-green-700 dark:border-green-800/60 dark:text-green-400 bg-green-50 dark:bg-green-900/10' : 'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-500 bg-slate-50 dark:bg-slate-800/50'">
+            {{ user.status }}
+          </span>
+        </div>
+        
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button (click)="toggleStatus(user.id, user.status)" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-center"
+                  [ngClass]="user.status === 'Active' ? 'text-slate-600 dark:text-slate-400' : 'text-green-600 dark:text-green-400'">
+            {{ user.status === 'Active' ? 'Deactivate' : 'Activate' }}
+          </button>
+          <div class="w-px h-4 bg-slate-200 dark:bg-slate-700"></div>
+          <button (click)="deleteUser(user.id)" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors text-center">
+            Remove
+          </button>
+        </div>
+      </div>
+      
+    </div>
+    
+    <ng-template #emptyState>
+      <div class="bg-white/50 dark:bg-slate-900/50 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-12 flex flex-col items-center justify-center text-center">
+        <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 rounded-full flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-1">No users found</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm">Try adjusting your search filters or add a new user to the system.</p>
+        <button (click)="searchControl.setValue(''); roleControl.setValue('All'); statusControl.setValue('All')" class="mt-4 text-indigo-600 dark:text-indigo-400 text-sm font-medium hover:underline">Clear all filters</button>
+      </div>
+    </ng-template>
+  </ng-container>
+
+  <!-- Add User Modal -->
+  <div *ngIf="showAddModal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" (click)="closeAddModal()"></div>
+    
+    <!-- Modal Content -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md shadow-2xl relative z-10 overflow-hidden flex flex-col max-h-[90vh] border border-slate-200 dark:border-slate-800">
+      <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+        <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200">Add New User</h3>
+        <button (click)="closeAddModal()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      
+      <div class="p-6 overflow-y-auto custom-scrollbar">
+        <form [formGroup]="userForm" (ngSubmit)="submitUser()" class="space-y-4">
+          
+          <!-- Name Field -->
+          <div class="space-y-1">
+            <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Full Name</label>
+            <input type="text" formControlName="name" placeholder="John Doe" 
+                   class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all dark:text-slate-200">
+          </div>
+          
+          <!-- Email Field -->
+          <div class="space-y-1">
+            <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Email Address</label>
+            <input type="email" formControlName="email" placeholder="john@example.com" 
+                   class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all dark:text-slate-200">
+          </div>
+          
+          <!-- Role & Status Row -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Role</label>
+              <select formControlName="role" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all cursor-pointer">
+                <option value="Admin">Admin</option>
+                <option value="Editor">Editor</option>
+                <option value="Viewer">Viewer</option>
+              </select>
+            </div>
+            
+            <div class="space-y-1">
+              <label class="text-sm font-medium text-slate-700 dark:text-slate-300">Status</label>
+              <select formControlName="status" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all cursor-pointer">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Avatar Preview/URL Mock -->
+          <div class="space-y-1 pt-2">
+            <label class="text-sm font-medium text-slate-700 dark:text-slate-300 block mb-2">Profile Avatar</label>
+            <div class="flex items-center gap-4">
+              <img [src]="userForm.get('avatarUrl')?.value || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=150'" class="w-12 h-12 rounded-full border border-slate-200 dark:border-slate-700 object-cover">
+              <input type="text" formControlName="avatarUrl" placeholder="Image URL..." 
+                     class="flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all dark:text-slate-400">
+            </div>
+          </div>
+        </form>
+      </div>
+      
+      <div class="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-end gap-3 sticky bottom-0">
+        <button (click)="closeAddModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          Cancel
+        </button>
+        <button (click)="submitUser()" [disabled]="isSubmitting || userForm.invalid" 
+                class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 disabled:opacity-50 transition-colors flex items-center gap-2 shadow-sm shadow-indigo-500/20">
+          <svg *ngIf="isSubmitting" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+          <span *ngIf="!isSubmitting">Create User</span>
+          <span *ngIf="isSubmitting">Creating...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

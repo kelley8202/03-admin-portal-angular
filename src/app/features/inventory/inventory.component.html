@@ -1,0 +1,280 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">Inventory & Warehouses</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Monitor stock levels, incoming shipments, and warehouse capacity</p>
+    </div>
+    <div class="flex gap-3">
+      <button (click)="exportReport()" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x1="12" y1="15" y2="3"/></svg>
+        Export Excel
+      </button>
+
+      <button (click)="openNewWarehouse()" class="bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm shadow-purple-500/20 transition-all flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        New Warehouse
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="p-5 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-800/60 shadow-sm relative overflow-hidden group">
+      <div class="absolute -right-6 -top-6 w-24 h-24 bg-purple-500/10 dark:bg-purple-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+      <div class="flex justify-between items-start relative z-10">
+        <div>
+          <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Total Items in Stock</p>
+          <div class="flex items-baseline gap-2">
+            <h3 class="text-3xl font-bold text-slate-800 dark:text-slate-100">12,485</h3>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7"/><path d="M16 2v5"/><path d="M8 2v5"/><path d="M3 7h18"/></svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center gap-2 text-sm">
+        <span class="flex items-center text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 rounded-full font-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          +4.2%
+        </span>
+        <span class="text-slate-400">vs last month</span>
+      </div>
+    </div>
+
+    <div class="p-5 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-800/60 shadow-sm relative overflow-hidden group">
+      <div class="absolute -right-6 -top-6 w-24 h-24 bg-red-500/10 dark:bg-red-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+      <div class="flex justify-between items-start relative z-10">
+        <div>
+          <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Low Stock Alerts</p>
+          <div class="flex items-baseline gap-2">
+            <h3 class="text-3xl font-bold text-slate-800 dark:text-slate-100">8</h3>
+            <span class="text-sm font-medium text-red-500">Items</span>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-500/10 flex items-center justify-center text-red-600 dark:text-red-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+      </div>
+      <div class="mt-4 text-sm text-slate-500 dark:text-slate-400">Requires immediate attention</div>
+    </div>
+
+    <div class="p-5 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-800/60 shadow-sm relative overflow-hidden group">
+      <div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+      <div class="flex justify-between items-start relative z-10">
+        <div>
+          <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Stock Value</p>
+          <div class="flex items-baseline gap-2">
+            <h3 class="text-3xl font-bold text-slate-800 dark:text-slate-100">$2.4M</h3>
+          </div>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+        </div>
+      </div>
+      <div class="mt-4 text-sm text-slate-500 dark:text-slate-400">Estimated current market value</div>
+    </div>
+  </div>
+
+  <!-- Active Warehouses -->
+  <div class="mb-2">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200">Active Warehouses Locations</h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <!-- Add Warehouse Button as Card -->
+      <div 
+        (click)="openNewWarehouse()"
+        class="p-4 border-2 border-dashed border-slate-300 dark:border-slate-700/60 rounded-xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-300 dark:hover:border-purple-500/50 cursor-pointer transition-all group min-h-[100px]"
+      >
+        <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-purple-100 dark:group-hover:bg-purple-500/20 flex items-center justify-center mb-2 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </div>
+        <span class="text-sm font-semibold">Deploy New</span>
+      </div>
+
+      <!-- Warehouse Cards -->
+      <div *ngFor="let wh of warehouses" class="p-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/60 rounded-xl shadow-sm relative overflow-hidden group hover:border-purple-500/50 transition-colors animate-fade-in group">
+        <div class="flex justify-between items-start mb-2">
+          <span class="font-bold text-slate-800 dark:text-slate-200 truncate pr-2">{{ wh.name }}</span>
+          <span class="text-[10px] font-mono bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400 px-2 py-0.5 rounded border border-purple-100 dark:border-purple-500/20 flex-shrink-0">{{ wh.id }}</span>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="truncate">{{ wh.location }}</span>
+        </p>
+        <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-slate-600 dark:text-slate-400">Capacity: <span class="font-semibold text-slate-800 dark:text-slate-200">{{ wh.capacity | number }}</span></span>
+          <span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-50 dark:bg-emerald-500/10 px-1.5 py-0.5 rounded">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
+            {{ wh.status }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inventory Table -->
+  <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-800/60 shadow-sm overflow-hidden">
+    <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200">Current Inventory Status</h3>
+      <div class="relative w-64">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search by SKU or name..." class="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 transition-all shadow-sm dark:text-slate-200">
+      </div>
+    </div>
+
+    <div class="overflow-x-auto min-h-[400px]">
+      <ng-container *ngIf="inventoryItems$ | async as items">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
+              <th class="p-4 w-12"><input type="checkbox" class="rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-purple-600 focus:ring-purple-500 cursor-pointer"></th>
+              <th class="p-4">SKU / Item</th>
+              <th class="p-4">Warehouse</th>
+              <th class="p-4">Capacity Status</th>
+              <th class="p-4">Stock Level</th>
+              <th class="p-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100/80 dark:divide-slate-800/80 text-sm">
+            <tr *ngFor="let item of items; let i = index" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+              <td class="p-4"><input type="checkbox" class="rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-purple-600 focus:ring-purple-500 cursor-pointer"></td>
+              <td class="p-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex-shrink-0 border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <img [src]="item.imageUrl" class="w-full h-full object-cover">
+                  </div>
+                  <div>
+                    <div class="font-medium text-slate-800 dark:text-slate-200">{{ item.name }}</div>
+                    <div class="text-[11px] text-slate-400 dark:text-slate-500 font-mono mt-0.5">SKU: INV-{{ item.id }}-{{ i }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="p-4 text-slate-600 dark:text-slate-300">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                  WH-0{{ (i % 3) + 1 }} {{ ['North', 'South', 'West'][i % 3] }}
+                </div>
+              </td>
+              <td class="p-4 w-64">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-1000"
+                         [style.width.%]="getCapacityPercentage(item.stock)"
+                         [ngClass]="{
+                           'bg-red-500': item.stock <= 15,
+                           'bg-amber-500': item.stock > 15 && item.stock <= 40,
+                           'bg-emerald-500': item.stock > 40
+                         }"></div>
+                  </div>
+                  <span class="text-xs font-semibold w-8 text-right text-slate-600 dark:text-slate-300">{{ getCapacityPercentage(item.stock) }}%</span>
+                </div>
+              </td>
+              <td class="p-4">
+                <span 
+                  class="px-2.5 py-1 rounded-full font-medium text-xs border"
+                  [ngClass]="{
+                    'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20': item.stock > 15,
+                    'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20': item.stock > 0 && item.stock <= 15,
+                    'bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20': item.stock === 0
+                  }"
+                >
+                  <span class="font-bold mr-1">{{ item.stock }}</span>
+                  <span *ngIf="item.stock === 0">Out of Stock</span>
+                  <span *ngIf="item.stock > 0 && item.stock <= 15">Low</span>
+                  <span *ngIf="item.stock > 15">Units</span>
+                </span>
+              </td>
+              <td class="p-4 text-right">
+                <button 
+                  (click)="quickRestock(item.id)"
+                  class="px-3 py-1.5 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-500/10 rounded-lg transition-colors border border-purple-200 dark:border-purple-500/30 shadow-sm"
+                >
+                  Restock
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- New Warehouse Modal -->
+  <div *ngIf="showWarehouseForm" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div 
+      class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+      (click)="closeWarehouseForm()"
+    ></div>
+
+    <!-- Modal Content -->
+    <div class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700 animate-slide-up">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
+        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          Create New Warehouse
+        </h3>
+        <button 
+          (click)="closeWarehouseForm()"
+          class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Form Body -->
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Warehouse Name <span class="text-red-500">*</span></label>
+          <input 
+            type="text" 
+            [(ngModel)]="newWarehouse.name"
+            placeholder="e.g. Central Hub East"
+            class="w-full px-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 transition-colors dark:text-slate-200"
+          >
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Location / Region <span class="text-red-500">*</span></label>
+          <input 
+            type="text" 
+            [(ngModel)]="newWarehouse.location"
+            placeholder="e.g. New York, NY"
+            class="w-full px-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 transition-colors dark:text-slate-200"
+          >
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Max Capacity (Units)</label>
+          <input 
+            type="number" 
+            [(ngModel)]="newWarehouse.capacity"
+            class="w-full px-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 transition-colors dark:text-slate-200"
+          >
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex justify-end gap-3">
+        <button 
+          (click)="closeWarehouseForm()"
+          class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
+        >
+          Cancel
+        </button>
+        <button 
+          (click)="submitWarehouse()"
+          class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm shadow-purple-500/20 transition-colors"
+        >
+          Create Warehouse
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
